@@ -23,7 +23,7 @@ import psycopg2.extras
 from urllib.parse import urlparse
 import logging
 
-from aiq.profiler.decorators.function_tracking import track_function
+from nat.profiler.decorators.function_tracking import track_function
 
 from aiva_agent.utils import get_prompts, get_config
 

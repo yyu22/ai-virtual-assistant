@@ -13,7 +13,7 @@ services:
       # Set context to repo's root directory
       context: ../../
       dockerfile: src/aiq_agent/Dockerfile
-    command: bash -c "aiq serve --config_file aiva_agent/configs/config.yml --host 0.0.0.0 --port 8081"
+    command: bash -c "nat serve --config_file aiva_agent/configs/config.yml --host 0.0.0.0 --port 8081"
     # command: tail -f /dev/null
     # tty: true
     # stdin_open: true

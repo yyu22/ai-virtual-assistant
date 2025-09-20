@@ -27,7 +27,7 @@ from langgraph.prebuilt import tools_condition
 from langchain_core.runnables import RunnableConfig
 from langchain_core.language_models import BaseChatModel
 
-from aiq.profiler.decorators.function_tracking import track_function
+from nat.profiler.decorators.function_tracking import track_function
 
 from aiva_agent.tools import (
         structured_rag, get_purchase_history, HandleOtherTalk, ProductValidation,

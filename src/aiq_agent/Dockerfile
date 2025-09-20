@@ -61,11 +61,11 @@ exec "$@"' > /entrypoint.sh && \
     chmod +x /entrypoint.sh
 
 # # Clone AIQ toolkit
-RUN git clone -b develop https://github.com/NVIDIA/AIQToolkit.git aiqtoolkit && \
-    cd aiqtoolkit && \
-    git checkout 67f5e9b && \
-    cd ..
+# RUN git clone -b develop https://github.com/NVIDIA/AIQToolkit.git aiqtoolkit && \
+#     cd aiqtoolkit && \
+#     git checkout 67f5e9b && \
+#     cd ..
 
-RUN uv pip install -e aiva_agent
+RUN uv pip install --prerelease=allow -e aiva_agent
 
 ENTRYPOINT ["/entrypoint.sh"]
