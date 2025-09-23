@@ -11,13 +11,13 @@ RUN apt update && \
     apt install -y curl software-properties-common && \
     add-apt-repository ppa:deadsnakes/ppa && \
     # TODO REMOVE GIT
-    apt update && apt install -y python3.10 git && \
-    # apt update && apt install -y python3.11 && \
+    # apt update && apt install -y python3.10 git && \
+    apt update && apt install -y python3.11 git && \
     apt-get clean
 
 # Install pip for python3.10
-RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3.10
-# RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3.11
+# RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3.10
+RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3.11
 
 # Install uv 
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh && \
@@ -60,12 +60,8 @@ source .venv/bin/activate\n\
 exec "$@"' > /entrypoint.sh && \
     chmod +x /entrypoint.sh
 
-# # Clone AIQ toolkit
-# RUN git clone -b develop https://github.com/NVIDIA/AIQToolkit.git aiqtoolkit && \
-#     cd aiqtoolkit && \
-#     git checkout 67f5e9b && \
-#     cd ..
+RUN git clone https://github.com/NVIDIA/NeMo-Agent-Toolkit.git aiqtoolkit
 
-RUN uv pip install --prerelease=allow -e aiva_agent
+RUN uv pip install -e aiva_agent
 
 ENTRYPOINT ["/entrypoint.sh"]
